@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="StudentMarkService"
+             targetNamespace="http://example.com"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://example.com"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <types>
+        <xsd:schema targetNamespace="http://example.com" elementFormDefault="qualified">
+            <xsd:element name="GetStudentMarkRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="studentId" type="xsd:int"/>
+                        <xsd:element name="name" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetStudentMarkResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="mark" type="xsd:decimal"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="GetStudentMarkInput">
+        <part name="parameters" element="tns:GetStudentMarkRequest"/>
+    </message>
+
+    <message name="GetStudentMarkOutput">
+        <part name="parameters" element="tns:GetStudentMarkResponse"/>
+    </message>
+
+    <portType name="StudentMarkPortType">
+        <operation name="getStudentMark">
+            <input message="tns:GetStudentMarkInput"/>
+            <output message="tns:GetStudentMarkOutput"/>
+        </operation>
+    </portType>
+
+    <binding name="StudentMarkBinding" type="tns:StudentMarkPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="getStudentMark">
+            <soap:operation soapAction="http://example.com/getStudentMark"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="StudentMarkService">
+        <documentation>Web service to fetch student marks from the student table</documentation>
+        <port name="StudentMarkPort" binding="tns:StudentMarkBinding">
+            <soap:address location="http://localhost:8080/ws/StudentMarkService"/>
+        </port>
+    </service>
+
+</definitions>
