@@ -1,0 +1,8 @@
+
+C:\Windows\System32>curl -X POST http://localhost:8080/ws/StudentMarkService -H "Content-Type: text/xml; charset=utf-8" -H "SOAPAction: http://example.com/getStudentMark" -d "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tns=\"http://example.com\"><soap:Body><tns:GetStudentMarkRequest><tns:studentId>101</tns:studentId></tns:GetStudentMarkRequest></soap:Body></soap:Envelope>"
+<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"  xmlns:tns="http://example.com"><soap:Body><GetStudentMarkResponse xmlns="http://example.com"><mark>92.5</mark></GetStudentMarkResponse></soap:Body></soap:Envelope>
+C:\Windows\System32>
+C:\Windows\System32>curl -X POST http://localhost:8080/ws/StudentMarkService -H "Content-Type: text/xml; charset=utf-8" -H "SOAPAction: http://example.com/getStudentMark" -d "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tns=\"http://example.com\"><soap:Body><tns:GetStudentMarkRequest><tns:studentId>102</tns:studentId></tns:GetStudentMarkRequest></soap:Body></soap:Envelope>"
+<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"  xmlns:tns="http://example.com"><soap:Body><GetStudentMarkResponse xmlns="http://example.com"><mark>88</mark></GetStudentMarkResponse></soap:Body></soap:Envelope>
+C:\Windows\System32>
+C:\Windows\System32>
